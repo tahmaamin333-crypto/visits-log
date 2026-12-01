@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2AABEE">
+<title>سجل زيارات المدارس</title>
+<style>
+:root{--bg:#f1f3f5;--card:#fff;--tx:#0f1419;--sub:#707579;--pri:#2AABEE;--pri2:#229ED9;--line:#e4e8ec;--in:#f4f4f5;--bub:#eaf6fd;--danger:#e53935;--ok:#4fae4e}
+body.dark{--bg:#0e1621;--card:#17212b;--tx:#f5f5f5;--sub:#7f91a4;--pri:#2b95d6;--pri2:#5eb5f7;--line:#0e1621;--in:#242f3d;--bub:#2b5278}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:78px}
+header{background:var(--pri);color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px}
+body.dark header{background:#17212b}
+header h1{font-size:18px;margin:0;flex:1}
+header small{opacity:.85;font-size:12px;display:block;font-weight:400}
+.ibtn{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:50%;width:36px;height:36px;font-size:17px}
+main{max-width:640px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--pri2)}
+label{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid transparent;background:var(--in);color:var(--tx);border-radius:12px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--pri)}
+textarea{min-height:80px;resize:vertical}
+.btn{display:block;width:100%;border:0;background:var(--pri);color:#fff;font:inherit;font-weight:600;padding:13px;border-radius:12px;margin-top:14px}
+.btn.sec{background:var(--bub);color:var(--pri2)} .btn.red{background:var(--danger)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--sub);padding:9px 0 8px;font:inherit;font-size:11px}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--pri2)}
+.tab{display:none}.tab.on{display:block}
+.visit{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.visit:last-child{border:0}
+.av{width:42px;height:42px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.vb{flex:1;min-width:0}.vb b{display:block}.vb .m{font-size:12px;color:var(--sub)}
+.vb .t{font-size:14px;margin-top:3px;white-space:pre-wrap}
+.chip{display:inline-block;background:var(--bub);color:var(--pri2);border-radius:10px;padding:2px 9px;font-size:12px;margin-top:4px}
+.sl{max-height:46vh;overflow:auto;border-radius:12px}
+.sl label{display:flex;align-items:center;gap:10px;margin:0;padding:10px 6px;color:var(--tx);font-size:15px;border-bottom:1px solid var(--line)}
+.sl input{width:20px;height:20px;flex:none;accent-color:var(--pri)}
+.sl small{color:var(--sub);display:block;font-size:12px}
+.empty{text-align:center;color:var(--sub);padding:22px 8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--line);padding:6px;text-align:right}th{background:var(--bub)}
+.tot{font-weight:700;font-size:16px;color:var(--pri2)}
+.note{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.6}
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#323232;color:#fff;padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+#toast.show{opacity:1}
+@media print{body[data-p=tr] #c-rep,body[data-p=tr] #c-cmp,body[data-p=rep] #c-cmp,body[data-p=rep] #c-tr{display:none}.card h2{display:none}header,nav,.noprint{display:none!important}body{background:#fff;color:#000;padding:0}.card{box-shadow:none}.tab{display:none}.tab.print{display:block}}
+.ff .page{width:210mm;height:296mm;padding:9mm;page-break-after:always;position:relative}
+.ff .frame{border:1.5px solid #000;height:100%;padding:6mm 6mm 4mm;display:flex;flex-direction:column}
+.ff .top{display:flex;justify-content:space-between;align-items:flex-start;font-size:11pt;line-height:1.5}
+.ff .ti{text-align:center;font-size:15pt}
+.ff .pg{border:1px solid #000;padding:1mm 3mm;font-size:10pt}
+.ff .fl{display:flex;justify-content:space-between;margin:4mm 0 3mm;font-size:11pt}
+.ff table{width:100%;border-collapse:collapse;font-size:10pt}
+.ff th,.ff td{border:1px solid #000;padding:0 1.5mm;height:7.3mm;text-align:center}
+.ff th{background:#eee;height:9mm}
+.ff td.to{text-align:right}
+.ff td.nt{font-size:8.5pt}
+.ff td.n{font-size:9pt}
+.ff tr.sub td{background:#f3f3f3;font-weight:bold}
+.ff .foot{margin-top:auto;text-align:center;font-size:10pt;padding-top:3mm}
+.ff .thick{border-top:3px solid #000;margin-top:3mm}
+.ff .tot{display:flex;justify-content:space-between;font-size:14pt;margin-top:4mm}
+.ff .words{font-size:12pt;margin:3mm 0 6mm;border:1px dashed #000;padding:2mm 3mm}
+.ff .sig{display:flex;justify-content:space-between;gap:10mm;font-size:11pt;line-height:1.4}
+.ff .sig>div{flex:1;border:1px solid #000;padding:3mm;height:30mm}
+.ff .apr{margin-top:6mm;border:1.5px solid #000;padding:4mm;text-align:center;font-size:12pt;height:34mm}
+.ff{color:#000;direction:rtl;font-family:system-ui,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;zoom:.41}.ff .tot{color:#000;font-weight:400;font-size:14pt}.ff b{color:#000}.ff *{box-sizing:border-box}
+.ff .page{background:#fff;margin:0 auto 14px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.ff table{width:100%;border-collapse:collapse}
+body.dark .ff .page{filter:none}
+#pf{display:none}@media print{body[data-p=tf]>*:not(#pf){display:none!important}body[data-p=tf] #pf{display:block}body[data-p=tf]{background:#fff;padding:0;margin:0;height:auto;overflow:visible}html:has(body[data-p=tf]){height:auto;overflow:visible}body[data-p=tf] #pf .ff{zoom:1;margin:0;padding:0}body[data-p=tf] #pf .page{width:200mm;height:286mm;margin:0 auto;padding:7mm;overflow:hidden;break-inside:avoid;page-break-after:always;break-after:page}body[data-p=tf] #pf .page:last-child{page-break-after:auto;break-after:auto}@page{size:A4;margin:0}body[data-p=rep] main{padding:12mm}body[data-p=tr] main{padding:0;max-width:none}body[data-p=tr] #t-rep>.card:not(#c-tr){display:none}body[data-p=tr] #c-tr{padding:0;margin:0;box-shadow:none;background:none}body[data-p=tr] #c-tr h2{display:none}.ff{zoom:1}.ff .page{margin:0;box-shadow:none}.ff .page:last-child{page-break-after:auto}body[data-p=tr]{background:#fff}}
+</style></head><body>
+<header><div style="flex:1"><h1>سجل زيارات المدارس<small id="who"></small></h1></div><button class="ibtn" onclick="theme()" aria-label="الوضع">🌓</button></header>
+<main>
+<section class="tab on" id="t-new">
+ <div class="card"><h2>زيارة جديدة</h2>
+  <div id="noSch" class="empty" style="display:none">اختار مدارسك الأول من الإعدادات ⚙️<button class="btn sec" onclick="go('set')">فتح الإعدادات</button></div>
+  <form id="f" onsubmit="return save(event)">
+   <label>تاريخ الزيارة</label><input type="date" id="d" required>
+   <label>المدرسة</label><select id="s" required onchange="rate()"></select>
+   <div id="cb" style="display:none"><label>نوع اللجنة</label><select id="ct" onchange="ctc()"></select>
+   <input id="cn" placeholder="اكتب اسم اللجنة" style="display:none;margin-top:8px">
+   <label>وقت اللجنة</label><input type="time" id="ctm"></div>
+   <label id="cl">تكلفة الانتقال (جنيه)</label><input type="number" id="c" inputmode="decimal" min="0" step="any" value="0" placeholder="">
+   <label id="gl2">الهدف من الزيارة</label><select id="g"></select>
+   <label>ملخص العمل</label><textarea id="w"></textarea>
+   <label>ملاحظات</label><textarea id="n" style="min-height:56px"></textarea>
+   <label>تصوير الزيارة</label>
+   <input type="file" id="p" accept="image/*" capture="environment" style="display:none" onchange="pic(this)">
+   <input type="file" id="p2" accept="image/*" style="display:none" onchange="pic(this)">
+   <div class="row"><button type="button" class="btn sec" style="margin-top:0" onclick="p.click()">📷 صوّر الزيارة</button><button type="button" class="btn sec" style="margin-top:0" onclick="p2.click()">🖼 اختار من المعرض</button></div>
+   <div id="pi" class="note"></div>
+   <button class="btn" id="sv">حفظ الزيارة</button>
+  </form></div>
+</section>
+<section class="tab" id="t-plan"><div class="card"><h2>الخطة الأسبوعية</h2>
+ <div class="row" style="align-items:center"><button class="btn sec" style="margin:0;flex:none;width:52px" onclick="wk(-1)">▶</button><div id="wl" style="text-align:center;font-weight:600"></div><button class="btn sec" style="margin:0;flex:none;width:52px" onclick="wk(1)">◀</button></div>
+ <div class="note">الأسبوع بيبدأ دايمًا يوم الاثنين، والاثنين الافتراضي «ديوان عام الإدارة» (مش زيارة ومفيش انتقال)، وتقدر تغيّره من القائمة. الجمعة والسبت مش موجودين. اختار مدرسة لكل يوم، وتقدر تعدّل في أي وقت.</div><div id="pl" style="margin-top:6px"></div></div>
+<div class="card" id="c-cmp"><h2>مقارنة الخطة بالفعلي</h2><label>الشهر</label><input type="month" id="mc" onchange="cmp()"><div id="cmp" style="margin-top:8px"></div><div class="note">للعرض فقط ومش بتتطبع. استمارة الانتقالات متحسبة على الزيارات الفعلية بس.</div></div></section>
+<section class="tab" id="t-log"><div class="card"><h2>سجل الزيارات</h2>
+ <input id="q" placeholder="🔍 بحث بالمدرسة أو الملخص" oninput="log()"><div id="lg" style="margin-top:8px"></div></div></section>
+<section class="tab print" id="t-rep"><div class="card"><h2>استمارة الانتقالات الشهرية</h2><div class="row" style="align-items:end"><div style="flex:2"><label style="margin-top:0">الشهر</label><input type="month" id="mt"></div><button class="btn" style="margin:0;flex:1.2" onclick="printForm($('mt').value)">🖨 طباعة</button></div><div class="note" style="margin:10px 0 0;font-weight:700;color:var(--tx)">لو عايز تبعت استمارة انتقالك لزميل يطبعها لك عن طريق واتساب، دوس هنا 👇</div><button class="btn" style="margin:6px 0 0;background:#25D366" onclick="sharePdf($('mt').value)">📤 إرسال PDF عبر واتساب</button><div class="note">وش وظهر على A4: الانتقالات والتوقيعات بس. زر الإرسال بيجهز PDF جاهز للطباعة وتختار واتساب ورقم الشخص (رقمك أو أي رقم).</div></div><div class="card noprint"><h2>الشهر</h2><input type="month" id="m" onchange="rep()"></div>
+<div class="card" id="c-rep"><h2>التقرير الشهري</h2>
+ <div id="rp" style="margin-top:10px"></div>
+ <div class="row noprint"><button class="btn sec" onclick="pr('rep')">🖨 طباعة / PDF</button><button class="btn sec" onclick="xl()">📊 إكسل</button></div></div>
+
+<div class="card" id="c-tr"><h2>استمارة الانتقالات</h2><div id="tr"></div><div class="row noprint"><button class="btn" onclick="pr('tr')">🖨 طباعة الاستمارة / PDF</button></div></div></section>
+<section class="tab" id="t-set">
+ <div class="card"><h2>بياناتك</h2>
+  <label>اسم الموجّه</label><input id="an" oninput="cfgSave()">
+  <label>الإدارة / الجهة (تظهر في التقرير)</label><input id="org" oninput="cfgSave()">
+  <label>المديرية (تظهر في استمارة الانتقالات)</label><input id="dir" oninput="cfgSave()">
+  <label>الوظيفة (تظهر في الاستمارة)</label><input id="job" oninput="cfgSave()">
+  <label>جهة الانطلاق في استمارة الانتقالات</label><input id="dep" oninput="cfgSave()"></div>
+ <div class="card"><h2>مدارسك</h2>
+  <div class="note" style="margin:0 0 8px">علّم المدارس اللي تتابعها. باقي الشاشات هتعرض مدارسك بس. <b id="cnt"></b></div>
+  <input id="sq" placeholder="🔍 ابحث عن مدرسة" oninput="sch()" style="margin-bottom:8px">
+  <div class="sl" id="sl"></div>
+  <div class="row"><button class="btn sec" onclick="selAll(1)">تحديد المعروض</button><button class="btn sec" onclick="selAll(0)">إلغاء المعروض</button></div>
+  <label>مدرسة غير موجودة في القائمة</label>
+  <div class="row"><input id="xs" placeholder="اسم المدرسة" style="flex:3"><button class="btn sec" style="margin:0;flex:1" onclick="addS()">إضافة</button></div></div>
+ <div class="card"><h2>أجرة الانتقال</h2>
+  <div class="note" style="margin:0 0 6px">أجرة افتراضية لكل مدرسة تتعبّى تلقائي في الزيارة (تقدر تعدّلها).</div>
+  <label>أجرة افتراضية لكل المدارس</label><input type="number" id="dr" inputmode="decimal" min="0" oninput="cfgSave()">
+  <div id="rl"></div></div>
+ <div class="card"><h2>تذكير الخطة (الساعة 8 مساءً)</h2><select id="rm" onchange="cfgSave()"><option value="mon">كل اثنين: بكرة رايح مدرسة كذا</option><option value="daily">كل مساء لزيارة اليوم التالي</option><option value="off">بدون تذكير</option></select>
+<div class="note">التذكير بيشتغل في تطبيق الأندرويد (APK) بس، بعد ما تفتحه مرة وتسمح بالإشعارات. في المتصفح مفيش تذكير. بعض التليفونات (شاومي، هواوي، أحيانًا سامسونج) بتقفل التذكيرات لو التطبيق متشالش من توفير البطارية.</div></div>
+<div class="card"><h2>أهداف الزيارة</h2><textarea id="gl" oninput="cfgSave()" style="min-height:90px"></textarea><div class="note">كل هدف في سطر.</div></div>
+ <div class="card"><h2>ربط إكسل</h2>
+  <div class="note" style="margin:0 0 8px">ملف إكسل واحد ثابت اسمه <b>visits.xlsx</b> فيه كل الزيارات والخطة والمدارس والأسعار والإعدادات. التطبيق يحفظه تلقائيًا بعد أي تعديل، فوق القديم، ويحتفظ بنسخ احتياطية.</div>
+  <div class="note" id="xst"></div>
+  <button class="btn sec" onclick="xlsave(true)">💾 حفظ إكسل الآن</button>
+  <input type="file" id="xf" accept=".xlsx" style="display:none" onchange="xlimp()"><button class="btn sec" onclick="xf.click()">📥 استيراد من ملف إكسل</button>
+  <div class="note">الربط مع ملف على التليفون، مش ربط لحظي مع جوجل شيت. للمزامنة: عدّل الملف ثم استورده، أو عدّل في التطبيق وهو يحدّث الملف.</div></div>
+<div class="card"><h2>بيانات التطبيق</h2>
+  <button class="btn sec" style="margin-top:0" onclick="bk()">⬇ نسخة احتياطية</button>
+  <input type="file" id="rf" accept=".json" style="display:none" onchange="rs()"><button class="btn sec" onclick="rf.click()">⬆ استرجاع نسخة</button>
+  <button class="btn red" onclick="wipe()">مسح كل الزيارات</button>
+  <div class="note">كل البيانات محفوظة على تليفونك بس. الصور مش بتتحفظ هنا: بيتسجل بس اسم الصورة ووقتها عشان تلاقيها في معرض تليفونك.</div></div>
+</section>
+</main>
+<footer class="noprint" style="text-align:center;padding:6px 14px 18px;color:var(--sub);font-size:13px;line-height:1.9">عمل لوجه الله، ادعوا لي بظهر الغيب 🤍<br><button class="btn sec" style="display:inline-block;width:auto;padding:8px 18px;margin-top:6px" onclick="contact()">💬 تواصل معي على واتساب</button></footer>
+<nav><button class="on" data-t="new" onclick="go('new')"><span>➕</span>زيارة</button><button data-t="plan" onclick="go('plan')"><span>🗓</span>الخطة</button><button data-t="log" onclick="go('log')"><span>📋</span>السجل</button><button data-t="rep" onclick="go('rep')"><span>📊</span>استمارة الانتقال الشهرية</button><button data-t="set" onclick="go('set')"><span>⚙️</span>إعدادات</button></nav>
+<div id="toast"></div>
+<script>
+const ALL=[["أبو العباس", "ابو العباس"], ["أبو بكر الصديق الحديثة", "برنشت"], ["أبو بكر الصديق الخاصة", "برنشت"], ["أبو حمد الاعدادية", "عزبة أبو حمد"], ["أبي العباس الاعدادية", "أبى العباس"], ["ابتدائى صم وضعاف السمع بالعياط بنين", "العياط ش الجمهورية"], ["ابو حمد الابتدائية", "ابو حمد"], ["ابوبكر الصديق الحديثة الابتدائية", "برنشت"], ["ابوبكر الصديق الخاصة الابتدائية", "برنشت"], ["ابوبكر الصديق الخاصة رياض اطفال", "برنشت"], ["ابي العباس الابتدائية المشتركة", "ابو العباس"], ["اعداى صم وضعاف السمع", "العياط ش الجمهورية"], ["الابداع", "منشأة فاضل"], ["الابطال الاعدادية", "كفر تركى"], ["الازهار الابتدائية بكفر الضبعي", "الضبعي"], ["الاصدقاء///////////", ""], ["الامل لصم وضعاف السمع الثانوى الفنى", "طريق مصر اسيوط الزراعي مركز العياط محافظة الجيزة"], ["الامير السعودي", "السعودية"], ["البرغوتى الابتدائية", "البرغوتي"], ["البرغوتى البحري", "قرية البرغوتي"], ["البليدة", "قرية البليدة"], ["البليدة الابتدائية المشتركة", "البليدة"], ["البليدة بنات", "البليدة"], ["البليدة بنين", "البليدة"], ["البليده تعليم اساسي الابتدائية", "البليدة"], ["التجريبية", "العياط"], ["الجزيرة التجريبية", "العياط"], ["الجزيرة الرسمية لغات", "العياط"], ["الجزيرة رث", "العياط"], ["الجملة الابتدائية", "الجملة"], ["الجملة رياض اطفال", "الجملة"], ["الجهاد الابتدائية بكفر عمار", "كفر عمار"], ["الجهاد رياض الاطفال", "كفر عمار"], ["الحاج رجب عبدالنبى تعليم اساسي الابتدائية", "جرزا عزبة جورين"], ["الحاج عاطف ث", "السعودية"], ["الدناوية", "الدناوية"], ["الدناوية الابتدائية المشتركه", "الدناوية"], ["الرقة الغربية الابتدائية", "الرقة"], ["الرقة الغربية رياض اطفال", "الرقة"], ["الرقة ث", "الرقة"], ["الروضة تعليم أساسى بالعطف الابتدائية", "العطف"], ["السعوديه الابتدائية بنين", "السعودية"], ["السلام بنات", "العياط"], ["السلام ث", "العياط"], ["الشراقوة", "قرية الناصرية"], ["الشمس التجريبية", "المتانيا"], ["الشمس الرسمية لغات", "المتانيا"], ["الشهيد أحمد حفني معتمد مدين رياض أطفال", "المتانيا"], ["الشهيد أحمدمحمد", "بمها"], ["الشهيد احمد حفني معتمد مدين الابتدائية", "المتانيا"], ["الشهيد حسين احمد العطار الابتدائية", "برنشت"], ["الشهيد حسين العطاررياض اطفال", "برنشت"], ["الشهيد حمادة عبد العظيم ( بدسا )", "قرية بدسا"], ["الشهيد خميس على الابتدائية", "اللشت"], ["الشهيد خميس علي رياض اطفال", "اللشت"], ["الشهيد عبد الواحد عثمان الابتدائية بجرزا", "جرزا"], ["الشهيد محمد عبد الحفيظ رياض اطفال", "برنشت"], ["الشهيد محمد عبدالحفيظ برنشت الابتدائية", "برنشت"], ["الشهيد محمد مأمون", "المتانيا"], ["الشهيد محمود كمال تعليم أساسى", "طهما"], ["الشيخ خليفة", "الجملة"], ["الشيخ كامل النفاض الابتدائية", "السعودية"], ["الشيخ محمد الحفنى الابتدائية", "السعودية"], ["الشيخ محمد الحفني رياض اطفال", "السعودية"], ["الظواهرة", "قرية الناصرية"], ["العامرية", "العامرية"], ["العامريه الابتدائية المشتركه", "العامرية"], ["العطف الابتدائية", "العطف"], ["العطف الاعدادية", "العطف"], ["العطف ث", "العطف"], ["العطف رياض اطفال", "العطف"], ["العياط الابتدائية الجديدة", "العياط ش النيل"], ["العياط الابتدائية القديمه", "العياط ش القوتلى"], ["العياط الابتدائية المشتركة", "العياط ش القوتلى"], ["العياط الابتدائية بنين", "العياط ش الجمهورية"], ["العياط الاعدادية المهنية", "العيااط"], ["العياط التجارية", "العياط شارع النيل السعيد"], ["العياط الثانوية الفنية بنات", "العياط طريق مصر اسيوط الزراعى بجوار مجلس مدينة العياط"], ["العياط الثانوية المهنية", "طريق مصر اسيوط الزراعى مركز العياط محافظة الجيزة"], ["العياط الجديدة رياض اطفال", "العياط"], ["العياط القديمة رياض اطفال", "العياط"], ["العياط المشتركة رياض اطفال", "العياط"], ["العياط بنين رياض اطفال", "العياط"], ["الفؤاد الاعدادية", "كفر حميد"], ["القطورى", "قرية القطورى"], ["القطورى الثانوية التجارية", "قرية القطورى - العياط - الجيزة"], ["القطوري", "القطورى"], ["القطوري ث", "القطوري"], ["القيم النبيلة الثانوية", "الناصريه"], ["اللشت", "اللشت"], ["اللشت تعليم اساسي ابتدائى", "اللشت"], ["اللشت تعليم اساسي رياض اطفال", "اللشت"], ["المتانيا الابتدائية المشتركة", "المتانيا"], ["المتانيا الثانوية", "المتانيا"], ["المتانيا رياض الاطفال", "المتانيا"], ["المساندة الاعدادية", "المساندة"], ["المساندة المشتركة الابتدائية", "المساندة"], ["المقاطفية الابتدائية المشتركة", "المقاطفية"], ["المقاطفية الاعدادية", "المقاطفية"], ["المقاطفية رياض اطفال", "المقاطفية"], ["المنارة الابتدائية الخاصة", "العياط"], ["المنارة الحديثة الابتدائية", "العياط"], ["المنارة الخاصة", "العياط"], ["المنارة الخاصة رياض اطفال", "العياط"], ["المواهب الخاصة", "الناصرية"], ["المواهب الخاصة الابتدائية", "الناصرية"], ["المواهب الخاصة رياض اطفال", "الناصرية"], ["الناصرية", "قرية الناصرية"], ["الناصرية الاعدادية", "الناصرية"], ["النصر بنين", "العياط"], ["الهدي", "الرقة"], ["الياسمين الاعدادية", "بيدف"], ["الياسمين ت أ الابتدائية", "بيدف"], ["بحيي الشافعي", "كفر شحاته"], ["بدسا تعليم أساسي الابتدائية", "بدسا"], ["برنشت", "قرية برنشت"], ["برنشت الثانوية", "برنشت"], ["برويش الثانوية", "برويش"], ["برويش الجديدة ت أ الابتدائية", "بيدف"], ["برويش المشتركة الابتدائية", "برويش"], ["بطن البحر", "قرية برنشت"], ["بمها", "قرية بمها"], ["بمها الابتدائية المشتركة", "بمها"], ["بمها تعليم أساسي الابتدائية", "بمها"], ["بندر العياط", "العياط"], ["بهبيت الاعدادية", "بهبيت"], ["بهبيت الجديدة الابتدائية", "بهبيت"], ["بهبيت القديمة الابتدائية", "بهبيت"], ["بيدف ت . أ الابتدائية", "بيدف"], ["جرزا", "قرية جرزا"], ["جزيرة السلام", "الرقة الغربية"], ["جزيرة السلام الابتدائية", "جزيرة السلام"], ["جزيرة السلام الاعدادية", "باجة الشيح"], ["جزيرة السلام الثانوية", "باجة الشيح"], ["جزيرة السلام رياض اطفال", "الرقة"], ["حسن بك", "قرية المتانيا"], ["حمدان صديق الابتدائية", "الرفاعي"], ["حمدان صديق الاعدادية", "كفر الرفاعى"], ["خالد بن الوليد الابتدائية", "كفر تركي"], ["خدمات العياط الثانوية التجارية", "العياط شارع النيل السعيد"], ["خدمات الفنية الثانوية الصناعية بنات", "العياط طريق مصر اسيوط الزراعى بجوار مجلس مدينة العياط"], ["خدمات القطورى الثانوية التجارية", "قرية القطورى - العياط - الجيزة"], ["خدمات صلاح سالم ث المشتركة", "العياط"], ["خدمات طهما الزراعية بنين", "محافظة الجيزة مركز العياط قرية طهما"], ["خدمات طهما الصناعية بنين", "طريق مصر اسيوط الصحراوى قرية طهمامركز العياط محافظة الجيزة"], ["خدمات ناصر الثانوية الصناعية بنين", "طريق مصر اسيوط الزراعي مركز العياط محافظة الجيزة"], ["دار الارقم الاعدادية", "جرزا"], ["دوحة مصر بنات", "المتانيا"], ["رجب عبدالغني الاعدادية", "عزبة جرين"], ["زاوية أبو سويلم", "زاوية بو سويلم"], ["زاوية أبوسويلم الاعدادية", "زاوية أبو سويلم"], ["زاوية أبي سويلم الابتدائية", "زاوية ابي سويلم"], ["سامي أبو شناف الابتدائية", "الرقة"], ["سامي مغاوري الابتدائية", "الرقة"], ["سامي مغاوري الاعدادية", "عزبة قرنى"], ["سمحي فرجاني", "قرية بيدف"], ["سيد محمد هليل الاعدادية", "بدسا"], ["سيد هليل الثانوية", "بدسا"], ["صلاح الدين الابتدائية", "الناصرية"], ["صلاح سالم بنين", "العياط"], ["صلاح سالم ت ا الابتدائية", "العياط غرب"], ["صلاح سالم ث", "العياط"], ["صلاح سالم رياض اطفال", "العياط"], ["طه العجيمى", "قرية بمها"], ["طهما", "قرية طهما"], ["طهما الاعدادية", "طهما"], ["طهما الثانوية الزراعية", "محافظة الجيزة مركز العياط قرية طهما"], ["طهما الثانوية الزراعية المهنية", "محافظة الجيزة مركز العياط قرية طهما"], ["طهما الثانوية الصناعية بنين", "طريق مصر اسيوط الصحراوى قرية طهمامركز العياط محافظة الجيزة"], ["طهما المشتركة الابتدائية", "طهما"], ["طهما ت . أ الابتدائية", "طهما"], ["عادل ناصر الابتدائية", "بدسا"], ["عادل ناصرببرويش", "برويش"], ["عبد العال حسن رياض اطفال", "القطورى"], ["عبد الوهاب عبد المحسن رياض اطفال", "المتانيا"], ["عبدالحليم أحمد", "برنشت"], ["عبدالعال حسن الابتدائية", "القطوري"], ["عبدالواحد عثمان بجرزا رياض اطفال", "جرزا"], ["عبدالوهاب عبد المحسن الابتدائية", "المتانيا"], ["عبده صديق ث", "الرفاعي"], ["عثمان بن عفان الابتدائية", "كفر شحاتة"], ["عزبة البارودى", "الرقة الغربية"], ["عزبة الشراقوة ب الابتدائية", "الشراقوة"], ["عزبة الهوانم", "الرقة الغربية"], ["عزبة جبريل", "كفر حميد"], ["علي عبد الفتاح المسانده الابتدائية", "المساندة"], ["عيسى القطامي الابتدائية ببرنشت", "برنشت"], ["ف. التربية الفكرية الملحقة بكفر عمار الابتدائية", "كفر عمار"], ["ف. التربية الفكرية ملحقة بالشهيد احمد حفنى", "المتانيا"], ["ف. التربية الفكرية ملحقة بالعياط الجديدة", "العياط ش النيل"], ["ف.التربية الفكرية بالعياط الاعدادى المهنى", "العياط"], ["فصول الثانوية الصناعية المهنية", "طريق مصر اسيوط الزراعي مركز العياط محافظة الجيزة"], ["قوت القلوب", "العياط"], ["قوت القلوب تعليم اساسى الابتدائية", "العياط"], ["قوت القلوب رياض اطفال", "العياط"], ["كامل جنيدي", "برنشت"], ["كامل جنيدي تعليم اساسي الابتدائية", "برنشت"], ["كامل جنيدي رياض اطفال", "برنشت"], ["كفر الضبعي الاعدادية", "كفر الضبعى"], ["كفر بركات الابتدائية", "كفر بركات"], ["كفر تركى الابتدائية المشتركة", "كفر تركي"], ["كفر جرزا الاعدادية", "كفر جرزا"], ["كفر جرزا القديمة الابتدائية", "كفر جرزا"], ["كفر جرزا المشتركة الابتدائية", "كفر جرزا"], ["كفر حميد تعليم اساسي الابتدائية", "كفر حميد"], ["كفر حميد رياض اطفال", "كفر حميد"], ["كفر عمار الابتدائية المشتركه", "كفر عمار"], ["كفر عمار الثانوية", "كفر عمار"], ["كفر عمار رياض اطفال", "كفر عمار"], ["كفر قاسم الاعدادية", "كفر قاسم"], ["كفر قاسم رياض اطفال", "كفر قاسم"], ["كفر قاسم للتعليم الأساسي", "كفر قاسم"], ["محمد صديق الابتدائية", "الرفاعي"], ["محمد عبد المجيد شنب", "قرية السغودية"], ["محمد منصور", "البرغوتى"], ["محمود الوكيل الابتدائية", "طهما"], ["محمود رياض الابتدائية", "العبسي"], ["محمود كمال الدين تعليم أساسي الابتدائية", "طهما"], ["معتمد مدين", "المتانيا"], ["معتمد مدين تعليم اساسي الابتدائية", "المتانيا"], ["من أحياها البحروة", "عزبة البحروة"], ["من أحياها بهبيت", "قرية بهبيت"], ["منشأة أبى العباس الابتدائية", "منشأة ابي العباس"], ["منشأة أبي العباس", "منشأة أبى العباس"], ["منشأة أبي العباس رياض اطفال", "منشاة ابى العباس"], ["منشأة فاضل الشهيد احمد فارس الابتدائية", "منشأة فاضل"], ["منيره فرغلي منصور الابتدائية", "الدناوية"], ["موسى جرين", "السعودية"], ["ميت القائد", "قرية ميت القائد"], ["ميت القائد الابتدائية القديمة", "ميت القائد"], ["ميت القائد الابتدائية المشتركة", "ميت القائد"], ["ميت القائد الاعدادية", "ميت القائد"], ["ميت القائد الثانوية", "ميت القائد"], ["ميت القائد الجديده الابتدائية", "ميت القائد"], ["ميت القائد صديقة فتيات رياض اطفال", "مت القائد"], ["نادر رياض الاعدادية", "كفر عمار"], ["ناصر الثانوية الصناعية بنين", "طريق مصر اسيوط الزراعي مركز العياط محافظة الجيزة"], ["هانى ناصر الابتدائية المشتركه", "البليدة"], ["وحدة القطوري الابتدائية", "القطوري"], ["وحدة القطوري رياض اطفال", "القطورى"], ["وحدة الناصرية الابتدائية", "الناصرية"], ["يحي الشافعي ت -ا الابتدائية", "كفر شحاتة"], ["يحيي الشافعي رياض اطفال", "كفر شحاته"]];
+const K='visits_app_v1',$=id=>document.getElementById(id);
+let S=JSON.parse(localStorage.getItem(K)||'null')||{cfg:{name:'',org:'',mine:[],extra:[],rates:{},dr:0,goals:['متابعة فنية','معاينة مبنى','متابعة صيانة','استلام أعمال','زيارة طارئة'],dark:null},visits:[]};
+let photo=null;const FIX=['النيابة الإدارية'];const sel=()=>[...FIX,...C.mine.filter(n=>!FIX.includes(n))];
+const C=S.cfg;if(C.job===undefined)C.job='موجه مالي وإداري';if(C.dir===undefined)C.dir='';if(C.dep===undefined)C.dep='إدارة الديوان العام';if(!C.extra)C.extra=[];
+const pad=n=>String(n).padStart(2,'0'),fm=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function td(){return fm(new Date())}
+if(!S.plans)S.plans={};
+function mon(d){d=new Date(d);d.setHours(12);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+let WK=(()=>{const m=mon(new Date());m.setDate(m.getDate()+7);return fm(m)})();
+const DN=['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد'];
+const COM=['المتابعة','الشؤون القانونية','من المديرية','من الإدارة'];if(!S.ptimes)S.ptimes={};
+const dest=x=>x.school+(x.time?' (الساعة '+x.time+')':'');
+const dow=k=>new Date(k+'T12:00').getDay(),OFF=k=>dow(k)==5||dow(k)==6,MONDEP='ديوان عام الإدارة';
+function flat(){const o={};for(const w in S.plans)for(const d in S.plans[w])if(S.plans[w][d]&&S.plans[w][d].trim()!='لجنة:'&&!OFF(d))o[d]=S.plans[w][d];return o}
+function persist(noAuto){localStorage.setItem(K,JSON.stringify(S));if(!noAuto)xauto();try{if(window.Android){const f=flat();for(const k in f)if(f[k].startsWith('لجنة:')&&S.ptimes[k])f[k]+=' الساعة '+S.ptimes[k];Android.setPlan(JSON.stringify(f),C.remind||'mon')}}catch(e){}}
+function wk(n){const d=new Date(WK+'T12:00');d.setDate(d.getDate()+7*n);WK=fm(d);plan()}
+function plan(){cmp();const d0=new Date(WK+'T12:00');$('wl').innerHTML='أسبوع يبدأ الاثنين<br>'+WK;const p=S.plans[WK]||{};const o=sel();
+ $('pl').innerHTML=[...Array(7)].map((_,i)=>{const d=new Date(d0);d.setDate(d.getDate()+i);const k=fm(d);
+  if(i==4||i==5)return '';const mn=i==0,pv=p[k]||'';
+  return `<div class="visit" style="align-items:center"><div class="av" style="width:auto;border-radius:12px;padding:0 8px;font-size:12px;min-width:70px;height:40px;text-align:center">${DN[i]}<br>${k.slice(5)}</div><div class="vb">${(()=>{const v=p[k]||'',isC=v.startsWith('لجنة:'),pre=COM.map(n=>'لجنة: '+n),sv=isC?(pre.includes(v)?v:'__o'):v;
+   return `<select onchange="pchg('${k}',this.value)"><option value="">${mn?'🏢 '+MONDEP+' (الافتراضي)':'— لا زيارة —'}</option>${o.map(n=>`<option ${sv==n?'selected':''}>${esc(n)}</option>`).join('')}<optgroup label="المشاركة في لجنة">${pre.map(n=>`<option ${sv==n?'selected':''}>${n}</option>`).join('')}<option value="__o" ${sv=='__o'?'selected':''}>لجنة أخرى (اكتب الاسم)</option></optgroup>${v&&!isC&&!o.includes(v)?`<option selected>${esc(v)}</option>`:''}</select>${sv=='__o'?`<input style="margin-top:6px" placeholder="اسم اللجنة" value="${esc(v.slice(6).trim())}" oninput="pname('${k}',this.value)">`:''}${isC?`<input type="time" style="margin-top:6px" value="${S.ptimes[k]||''}" onchange="ptm('${k}',this.value)">`:''}`})()}</div>${mn&&!pv?'':`<button class="ibtn" style="background:var(--in);color:var(--pri2)" title="سجّل الزيارة" onclick="fromP('${k}')">✎</button>`}</div>`}).join('')}
+function pchg(k,v){setP(k,v=='__o'?'لجنة: ':v);if(!v.startsWith('لجنة:')&&v!='__o')delete S.ptimes[k];plan()}
+function pname(k,v){setP(k,'لجنة: '+v,1)}
+function ptm(k,v){S.ptimes[k]=v;persist()}
+function setP(k,v,q){if(OFF(k))return;const w=fm(mon(new Date(k+'T12:00')));(S.plans[w]=S.plans[w]||{})[k]=v;persist();if(!q)toast('تم حفظ الخطة')}
+function fromP(k){const s=(S.plans[fm(mon(new Date(k+'T12:00')))]||{})[k];go('new');$('d').value=k;if(s&&s.startsWith('لجنة:')){$('s').value='__c';const nm=s.slice(6).trim();$('ct').value=COM.includes(nm)?nm:'__o';$('cn').value=COM.includes(nm)?'':nm;$('ctm').value=S.ptimes[k]||'';rate();$('ct').value=COM.includes(nm)?nm:'__o';ctc();return}if(s){if(![...$('s').options].some(o=>o.value==s)){const o=document.createElement('option');o.text=s;$('s').add(o)}$('s').value=s;rate()}}
+function cmp(){if(!$('mc').value)$('mc').value=td().slice(0,7);const m=$('mc').value,f=flat(),pk=Object.keys(f).filter(k=>k.startsWith(m)).sort(),v=S.visits.filter(x=>x.date.startsWith(m)).sort((a,b)=>a.date<b.date?-1:1);let ok=0,ch=0,no=0;
+ const rows=pk.map(k=>{const a=v.filter(x=>x.date==k);let st;if(a.some(x=>x.school==f[k])){st='✔ تمت';ok++}else if(a.length){st='⚠ اتغيرت إلى: '+esc(a.map(x=>x.school).join('، '));ch++}else{st='✖ لم تتم';no++}return `<tr><td>${k}</td><td>${esc(f[k])}</td><td>${st}</td></tr>`});
+ const ex=v.filter(x=>f[x.date]===undefined||f[x.date]==='');
+ $('cmp').innerHTML=pk.length||ex.length?`<table><tr><th>التاريخ</th><th>المخطط</th><th>الفعلي</th></tr>${rows.join('')}${ex.map(x=>`<tr><td>${x.date}</td><td>—</td><td>➕ خارج الخطة: ${esc(x.school)}</td></tr>`).join('')}</table><p>مخطط: <b>${pk.length}</b> · تمت: <b>${ok}</b> · اتغيرت: <b>${ch}</b> · لم تتم: <b>${no}</b> · خارج الخطة: <b>${ex.length}</b></p>`:'<div class="empty">لا خطط ولا زيارات في هذا الشهر</div>'}
+function cfgSave(){C.name=$('an').value;C.org=$('org').value;C.dep=$('dep').value;C.dir=$('dir').value;C.job=$('job').value;C.remind=$('rm').value;C.dr=+$('dr').value||0;C.goals=$('gl').value.split('\n').map(x=>x.trim()).filter(Boolean);persist();$('who').textContent=C.name||'';fillSel()}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
+function theme(){const d=!document.body.classList.contains('dark');document.body.classList.toggle('dark',d);C.dark=d;persist()}
+function go(t){document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.id=='t-'+t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));if(t=='plan')plan();if(t=='log')log();if(t=='rep')rep();if(t=='set')setup();scrollTo(0,0)}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pool=()=>[...FIX,...ALL.map(a=>a[0]),...C.extra];
+const village=n=>(ALL.find(a=>a[0]==n)||[0,''])[1];
+function fillSel(){const m=sel();$('noSch').style.display='none';$('f').style.display='block';
+ const cur=$('s').value;$('s').innerHTML='<option value="__c">👥 المشاركة في لجنة</option>'+m.map(n=>`<option>${esc(n)}</option>`).join('');if(m.includes(cur)||cur=='__c')$('s').value=cur;$('ct').innerHTML=COM.map(n=>`<option>${n}</option>`).join('')+'<option value="__o">أخرى (اكتب الاسم)</option>';
+ $('g').innerHTML=C.goals.map(n=>`<option>${esc(n)}</option>`).join('');rate()}
+function rate(){const n=$('s').value,cm=n=='__c';$('cb').style.display=cm?'block':'none';$('g').style.display=$('gl2').style.display=cm?'none':'block';$('cl').textContent=cm?'تكلفة الانتقال (جنيه) - لو فيه':'تكلفة الانتقال (جنيه)';
+ if(cm){$('c').value='';ctc()}else if(n)$('c').value=C.rates[n]??C.dr??0}
+function ctc(){$('cn').style.display=$('ct').value=='__o'?'block':'none'}
+function openPh(id){const x=S.visits.find(v=>v.id==id);if(!x||!x.photo)return;if(window.Android&&Android.openPhoto){const r=(Android.openPhoto2?Android.openPhoto2(x.photo.name,x.photo.uri||''):Android.openPhoto(x.photo.name));if(r=='perm')toast('اسمح للتطبيق بالوصول للصور ثم اضغط تاني');else if(r!='ok')toast('مش لاقي الصورة في التليفون: '+x.photo.name)}else toast('الصورة في تليفونك باسم '+x.photo.name+'. افتحها من المعرض (الفتح بضغطة متاح في تطبيق الأندرويد بس)')}
+function pic(el){const f=el.files[0];if(!f){photo=null;$('pi').textContent='';return}const cam=el.id=='p';(cam?$('p2'):$('p')).value='';
+ photo={name:f.name,uri:(window.Android&&Android.lastUri)?Android.lastUri():'',size:f.size,taken:new Date().toISOString(),mod:f.lastModified?new Date(f.lastModified).toISOString():''};
+ $('pi').textContent=(cam?'✔ تم تصوير: ':'✔ تم اختيار: ')+f.name+' ('+Math.round(f.size/1024)+' ك.ب). الصورة نفسها في تليفونك، والتطبيق بيحفظ اسمها ووقتها بس، وتفتحها من السجل.'}
+function save(e){e.preventDefault();if(OFF($('d').value)){toast('الجمعة والسبت إجازة: مفيش زيارات فيهم');return false}const cm=$('s').value=='__c';let sc=$('s').value,tm='';
+ if(cm){const nm=$('ct').value=='__o'?$('cn').value.trim():$('ct').value;if(!nm){toast('اكتب اسم اللجنة');return false}if(!$('ctm').value){toast('حدد وقت اللجنة');return false}sc='لجنة: '+nm;tm=$('ctm').value}
+ S.visits.unshift({id:Date.now()+Math.floor(Math.random()*1000),date:$('d').value,school:sc,cost:+$('c').value||0,goal:cm?'مشاركة في لجنة':$('g').value,work:$('w').value,notes:$('n').value,photo,kind:cm?'committee':'school',time:tm});persist();
+ $('w').value='';$('n').value='';$('p').value='';$('p2').value='';photo=null;$('pi').textContent='';toast('تم الحفظ ✔');return false}
+function log(){const q=$('q').value.trim();const v=S.visits.filter(x=>!q||(x.school+x.work+x.notes).includes(q));
+ $('lg').innerHTML=v.length?v.map(x=>`<div class="visit"><div class="av">${esc(x.school.trim()[0]||'?')}</div><div class="vb"><b>${esc(x.school)}</b><div class="m">${esc(x.date)}${x.time?' · '+esc(x.time):''} · ${x.cost?x.cost+' ج':'بدون انتقال'} · ${esc(x.goal)}</div>${x.work?`<div class="t">${esc(x.work)}</div>`:''}${x.notes?`<div class="m">📝 ${esc(x.notes)}</div>`:''}${x.photo?`<span class="chip" style="cursor:pointer" onclick="openPh(${x.id})">📷 ${esc(x.photo.name)} · افتح</span>`:''}</div><button class="ibtn" style="background:var(--in);color:var(--danger)" onclick="del(${x.id})">🗑</button></div>`).join(''):'<div class="empty">لا توجد زيارات مسجلة</div>'}
+function del(i){if(confirm('حذف الزيارة؟')){S.visits=S.visits.filter(x=>x.id!=i);persist();log()}}
+function mv(){const m=$('m').value;return S.visits.filter(x=>x.date.startsWith(m)).sort((a,b)=>a.date<b.date?-1:1)}
+function rep(){rep0();$('rp').innerHTML=adt($('rp').innerHTML)}
+function rep0(){if(!$('m').value)$('m').value=td().slice(0,7);trf();const v=mv(),t=v.reduce((a,x)=>a+x.cost,0);
+ $('rp').innerHTML=`<div style="text-align:center;margin-bottom:8px"><b>${esc(C.org)}</b><br>تقرير زيارات ${esc(C.name)} · شهر ${$('m').value}</div>`+(v.length?`<table><tr><th>#</th><th>التاريخ</th><th>المدرسة</th><th>الهدف</th><th>ملخص</th><th>انتقال</th></tr>${v.map((x,i)=>`<tr><td>${i+1}</td><td>${x.date}</td><td>${esc(dest(x))}</td><td>${esc(x.goal)}</td><td>${esc(x.work)}</td><td>${x.cost||'—'}</td></tr>`).join('')}</table><p>عدد الزيارات: <b>${v.length}</b> · إجمالي الانتقال: <span class="tot">${t} ج</span></p>`:'<div class="empty">لا زيارات في هذا الشهر</div>')}
+function formFor(m){const v=S.visits.filter(x=>x.date.startsWith(m)&&!OFF(x.date)).sort((a,b)=>a.date<b.date?-1:1);if(!v.length)return null;const [y,mo]=m.split('-'),dd='.....................';
+ return formHTML({dir:C.dir||dd,org:C.org||dd,name:C.name||dd,job:C.job||'',month:MN[+mo-1]+' '+y,dep:C.dep||'',rows:v.slice(0,36).map(x=>({date:x.date,to:dest(x),cost:x.cost,notes:x.notes}))})}
+async function printForm(m){if(!m)return toast('اختار الشهر');const h=formFor(m);if(!h)return toast('لا زيارات في هذا الشهر');
+ if(S.visits.filter(x=>x.date.startsWith(m)&&!OFF(x.date)).length>36&&!confirm('الزيارات أكتر من 36 سطر، هيتطبع أول 36 بس. نكمل؟'))return;
+ if(window.Android&&Android.printPdf){toast('جاري تجهيز الطباعة...');try{const p=await formPdf(m);let s='';for(let i=0;i<p.length;i+=8192)s+=String.fromCharCode.apply(null,p.subarray(i,i+8192));Android.printPdf(btoa(s),'استمارة-الانتقالات-'+m,2);return}catch(e){}}
+ let e=$('pf');if(!e){e=document.createElement('div');e.id='pf';document.body.appendChild(e)}e.innerHTML=h;document.body.dataset.p='tf';
+ setTimeout(()=>{if(window.Android)Android.print();else print();setTimeout(()=>{delete document.body.dataset.p;e.innerHTML=''},1500)},80)}
+
+function pdfFromJpegs(js){const enc=new TextEncoder(),ch=[];let len=0,off=[];const add=x=>{if(typeof x=='string')x=enc.encode(x);ch.push(x);len+=x.length};
+ const n=js.length;add('%PDF-1.4\n');const o=(i,body)=>{off[i]=len;add(i+' 0 obj\n');body();add('\nendobj\n')};
+ o(1,()=>add('<</Type/Catalog/Pages 2 0 R>>'));o(2,()=>add('<</Type/Pages/Count '+n+'/Kids['+js.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']>>'));
+ js.forEach((j,i)=>{const p=3+i*3;o(p,()=>add('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I'+i+' '+(p+1)+' 0 R>>>>/Contents '+(p+2)+' 0 R>>'));
+  o(p+1,()=>{add('<</Type/XObject/Subtype/Image/Width '+j.w+'/Height '+j.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+j.d.length+'>>\nstream\n');add(j.d);add('\nendstream')});
+  const c='q 595.28 0 0 841.89 0 0 cm /I'+i+' Do Q';o(p+2,()=>add('<</Length '+c.length+'>>\nstream\n'+c+'\nendstream'))});
+ const xr=len,tot=3+n*3;add('xref\n0 '+tot+'\n0000000000 65535 f \n');for(let i=1;i<tot;i++)add(String(off[i]).padStart(10,'0')+' 00000 n \n');
+ add('trailer\n<</Size '+tot+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');const r=new Uint8Array(len);let q=0;for(const x of ch){r.set(x,q);q+=x.length}return r}
+async function formPdf(m){const h=formFor(m);if(!h)return null;const W=794,H=1118,S2=2;
+ const box=document.createElement('div');box.innerHTML=h;const pages=[...box.querySelectorAll('.page')];
+ const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n').split('\n').filter(l=>l.startsWith('.ff')).join('\n');
+ const out=[];
+ for(const pg of pages){const w=document.createElement('div');w.setAttribute('xmlns','http://www.w3.org/1999/xhtml');w.className='ff';w.style.cssText='background:#fff;direction:rtl;font-family:Tahoma,Arial,sans-serif';
+  const st=document.createElement('style');st.textContent=css+'\n.ff{zoom:1!important}';w.appendChild(st);const c=pg.cloneNode(true);c.style.pageBreakAfter='auto';c.style.margin='0';c.style.boxShadow='none';w.appendChild(c);
+  const x=new XMLSerializer().serializeToString(w);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><foreignObject width="100%" height="100%">'+x+'</foreignObject></svg>';
+  window.__svg=svg;const im=new Image();await new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+  const cv=document.createElement('canvas');cv.width=W*S2;cv.height=H*S2;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);
+  const u=cv.toDataURL('image/jpeg',.92),bin=atob(u.split(',')[1]),d=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)d[i]=bin.charCodeAt(i);out.push({w:cv.width,h:cv.height,d})}
+ return pdfFromJpegs(out)}
+async function sharePdf(m){if(!m)return toast('اختار الشهر');
+ if(S.visits.filter(x=>x.date.startsWith(m)&&!OFF(x.date)).length>36&&!confirm('الزيارات أكتر من 36 سطر، هيتم إرسال أول 36 بس. نكمل؟'))return;
+ toast('جاري تجهيز الملف...');let p;try{p=await formPdf(m)}catch(e){return toast('تعذر تجهيز الملف')}
+ if(!p)return toast('لا زيارات في هذا الشهر');const name='استمارة-الانتقالات-'+m+'.pdf';
+ if(window.Android){let s='';for(let i=0;i<p.length;i+=8192)s+=String.fromCharCode.apply(null,p.subarray(i,i+8192));Android.sharePdf(btoa(s),name);return}
+ const f=new File([p],name,{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'استمارة الانتقالات'});return}catch(e){if(e&&e.name=='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();toast('تم تنزيل الملف، ابعته من واتساب')}
+const WA='201111201009',WM='السلام عليكم انا زميلك من التوجيه المالي والاداري، وبكلمك بخصوص تطبيق سجل الزيارات.';
+function contact(){const u='https://wa.me/'+WA+'?text='+encodeURIComponent(WM);if(window.Android)location.href=u;else window.open(u,'_blank')}
+function pr(k){if(k=='tr')return printForm($('m').value);document.body.dataset.p=k;setTimeout(()=>{if(window.Android)Android.print();else print();setTimeout(()=>delete document.body.dataset.p,500)},50)}
+const MN=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function tafqeet(n){n=Math.floor(n);if(n===0)return 'صفر';
+ const O=['','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة'],T=['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'],TN=['','','عشرون','ثلاثون','أربعون','خمسون','ستون','سبعون','ثمانون','تسعون'],H=['','مائة','مائتان','ثلاثمائة','أربعمائة','خمسمائة','ستمائة','سبعمائة','ثمانمائة','تسعمائة'];
+ function lt1000(x){const p=[],h=Math.floor(x/100),r=x%100;if(h)p.push(H[h]);if(r){if(r<10)p.push(O[r]);else if(r<20)p.push(T[r-10]);else{const u=r%10,t=Math.floor(r/10);p.push((u?O[u]+' و':'')+TN[t])}}return p.join(' و')}
+ const out=[],th=Math.floor(n/1000),rest=n%1000;
+ if(th){let s;const r=th%100;if(th==1)s='ألف';else if(th==2)s='ألفان';else if(r>=3&&r<=10)s=lt1000(th)+' آلاف';else if(r>=11)s=lt1000(th)+' ألفًا';else s=lt1000(th)+' ألف';out.push(s)}
+ if(rest)out.push(lt1000(rest));return out.join(' و')}
+function cntWords(n,F){const r=n%100;if(n==1)return F[0];if(n==2)return F[1];return tafqeet(n)+' '+(r>=3&&r<=10?F[2]:r>=11?F[3]:F[4])}
+function amountWords(total){const c=Math.round((+total||0)*100),p=Math.floor(c/100),q=c%100;
+ const P=['جنيه واحد مصري','جنيهان مصريان','جنيهات مصرية','جنيهًا مصريًا','جنيه مصري'],Q=['قرش واحد','قرشان','قروش','قرشًا','قرش'];
+ if(!p&&!q)return 'صفر جنيه مصري';const o=[];if(p)o.push(cntWords(p,P));if(q)o.push(cntWords(q,Q));return o.join(' و').replace(/\u064B/g,'')}
+const adt=h=>h.replace(/>([^<]+)</g,(m,x)=>'>'+x.replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'<');
+function formHTML(d){return adt(formHTML0(d))}
+function formHTML0(d){ // d:{org,gov,name,job,month,dep,rows:[{date,to,cost,notes}]}
+ const F=24,B=12,rows=d.rows,total=rows.reduce((a,r)=>a+(+r.cost||0),0);
+ const front=rows.slice(0,F),back=rows.slice(F),fsum=front.reduce((a,r)=>a+(+r.cost||0),0);
+ const tr=(r,i)=>`<tr><td class="n">${i}</td><td>${r?r.date:''}</td><td>${r?d.dep:''}</td><td class="to">${r?r.to:''}</td><td class="m">${r?(r.cost?r.cost:'—'):''}</td><td class="nt">${r?(r.notes||''):''}</td></tr>`;
+ const head=`<tr><th style="width:8mm">م</th><th style="width:24mm">التاريخ</th><th style="width:30mm">من</th><th>إلى</th><th style="width:23mm">المبلغ (ج)</th><th style="width:32mm">ملاحظات</th></tr>`;
+ const hdr=(t)=>`<div class="top"><div>${d.dir}<br>${d.org}</div><div class="ti"><b>استمارة انتقالات شهرية</b><br>عن شهر ${d.month}</div><div class="pg">${t}</div></div>`;
+ let fr='';for(let i=0;i<F;i++)fr+=tr(front[i],front[i]?i+1:'');
+ let bk='';for(let i=0;i<B;i++)bk+=tr(back[i],back[i]?F+i+1:'');
+ return `<div class="ff"><section class="page"><div class="frame">${hdr('الوجه الأول')}
+ <div class="fl"><span>الاسم: <b>${d.name}</b></span><span>الوظيفة: ${d.job||'.................'}</span><span>توقيعه: ..................</span></div>
+ <table>${head}${fr}<tr class="sub"><td colspan="4">ينقل إلى الوجه الثاني</td><td class="m">${fsum}</td><td></td></tr></table>
+ <div class="foot">يُستكمل على الوجه الثاني</div></div></section>
+ <section class="page"><div class="frame">${hdr('الوجه الثاني')}
+ <div class="fl"><span>الاسم: <b>${d.name}</b></span><span>توقيعه: ..................</span></div>
+ <table>${head}<tr class="sub"><td colspan="4">ما قبله (من الوجه الأول)</td><td class="m">${fsum}</td><td></td></tr>${bk}</table>
+ <div class="thick"></div>
+ <div class="tot"><span>الجملة: <b>${total}</b> جنيه</span><span>عن شهر ${d.month}</span></div>
+ <div class="words">فقط وقدره ${amountWords(total)} لا غير</div>
+ <div class="sig"><div>توقيع طالب الانتقالات<br>الاسم: ${d.name}<br>التوقيع: ..............</div><div>توقيع الرئيس المباشر<br>الاسم: ..............<br>التوقيع: ..............</div></div>
+ <div class="apr">يُعتمد،<br><b>مدير عام الإدارة</b><br><br>التوقيع: ..................... &nbsp;&nbsp; التاريخ: ...../...../.......</div>
+ </div></section></div>`}
+function trf(){const v=mv(),m=$('m').value,[y,mo]=m.split('-'),mn=MN[+mo-1]+' '+y,dd='.....................';
+ if(!v.length){$('tr').innerHTML='<div class="empty">لا زيارات في هذا الشهر</div>';return}
+ const warn=v.length>36?'<div class="note" style="color:var(--danger)">عدد الزيارات '+v.length+' أكبر من 36 سطر (سعة الوجهين). الاستمارة بتطبع 36 بس.</div>':'';
+ $('tr').innerHTML=warn+formHTML({dir:C.dir||dd,org:C.org||dd,name:C.name||dd,job:C.job||'',month:mn,dep:C.dep||'',rows:v.map(x=>({date:x.date,to:dest(x),cost:x.cost,notes:x.notes}))})}
+function xl(){const v=mv();if(!v.length)return toast('لا بيانات');const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+ const r=[['التاريخ','المدرسة','الهدف','ملخص العمل','ملاحظات','الانتقال','اسم الصورة'],...v.map(x=>[x.date,dest(x),x.goal,x.work,x.notes,x.cost,x.photo?x.photo.name:''])];
+ dl('\ufeff'+r.map(a=>a.map(q).join(',')).join('\r\n'),'زيارات-'+$('m').value+'.csv','text/csv')}
+function dl(t,n,m){if(window.Android){Android.save(n,t,m);return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m+';charset=utf-8'}));a.download=n;a.click()}
+function setup(){$('an').value=C.name||'';$('org').value=C.org||'';$('dir').value=C.dir||'';$('job').value=C.job??'موجه مالي وإداري';$('dep').value=C.dep??'إدارة الديوان العام';$('rm').value=C.remind||'mon';$('dr').value=C.dr||0;$('gl').value=C.goals.join('\n');sch();rl()}
+function sch(){const q=$('sq').value.trim();const l=pool().filter(n=>!q||n.includes(q)||village(n).includes(q));
+ $('sl').innerHTML=l.map(n=>`<label><input type="checkbox" ${FIX.includes(n)?'checked disabled':C.mine.includes(n)?'checked':''} onchange="tg(this,this.dataset.n)" data-n="${esc(n)}"><span>${esc(n)}<small>${FIX.includes(n)?'ثابتة لكل الموجهين':esc(village(n))}</small></span></label>`).join('')||'<div class="empty">لا نتائج</div>';cnt()}
+function cnt(){$('cnt').textContent='المختار: '+C.mine.length+' (+ النيابة الإدارية ثابتة)'}
+function tg(el,n){n=el.dataset.n;if(el.checked){if(!C.mine.includes(n))C.mine.push(n)}else C.mine=C.mine.filter(x=>x!=n);persist();cnt();fillSel();rl()}
+function selAll(on){const q=$('sq').value.trim();pool().filter(n=>!FIX.includes(n)).filter(n=>!q||n.includes(q)||village(n).includes(q)).forEach(n=>{C.mine=C.mine.filter(x=>x!=n);if(on)C.mine.push(n)});persist();sch();fillSel();rl()}
+function addS(){const n=$('xs').value.trim();if(!n)return;if(!pool().includes(n))C.extra.push(n);if(!C.mine.includes(n))C.mine.push(n);$('xs').value='';persist();sch();fillSel();rl()}
+function rl(){$('rl').innerHTML=sel().map(n=>`<label>${esc(n)}</label><input type="number" inputmode="decimal" min="0" placeholder="${C.dr||0}" value="${C.rates[n]??''}" onchange="C.rates[${esc(JSON.stringify(n)).replace(/'/g,'&#39;')}]=this.value===''?undefined:+this.value;persist()">`).join('')}
+function bk(){dl(JSON.stringify(S),'نسخة-احتياطية-الزيارات.json','application/json')}
+function rs(){const f=$('rf').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.visits||!o.cfg)throw 0;if(confirm('استبدال البيانات الحالية؟')){S=o;location.reload();persist()}}catch(e){toast('ملف غير صالح')}};r.readAsText(f)}
+function wipe(){if(confirm('مسح كل الزيارات؟ (المدارس والإعدادات تفضل)')){S.visits=[];persist();toast('تم المسح')}}
+/*XL*/
+/* ===== Excel link ===== */
+const XL={ready:false,timer:null};
+const crcT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(b){let c=~0;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(~c)>>>0}
+const enc=new TextEncoder();
+function zipStore(files){const parts=[],cd=[];let off=0;
+ for(const [name,str] of files){const nb=enc.encode(name),d=enc.encode(str),crc=crc32(d);
+  const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);h.setUint16(28,0,true);
+  parts.push(new Uint8Array(h.buffer),nb,d);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(12,0,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  cd.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+d.length}
+ let cs=0;cd.forEach(x=>cs+=x.length);
+ const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+async function unzip(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!=0x06054b50)e--;if(e<0)throw 'zip';
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={},dec=new TextDecoder();
+ for(let i=0;i<n;i++){const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  const name=dec.decode(u.subarray(p+46,p+46+nl));const ln=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),ds=lo+30+ln+lx;let data=u.subarray(ds,ds+cs);
+  if(meth==8){const s=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));data=new Uint8Array(await new Response(s).arrayBuffer())}
+  out[name]=dec.decode(data);p+=46+nl+xl+cl}
+ return out}
+const xe=s=>String(s??'').replace(/[&<>"\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,c=>c.length&&c.charCodeAt(0)<32?'':({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const col=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+function sheetXml(rows,widths){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols><sheetData>'+rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((v,ci)=>{const ref=col(ci)+(ri+1);if(v===null||v===undefined||v==='')return '';if(typeof v==='object'&&v.f)return `<c r="${ref}" s="1"><f>${xe(v.f)}</f><v>${v.v}</v></c>`;if(typeof v==='number')return `<c r="${ref}"${ri==0?' s="1"':''}><v>${v}</v></c>`;return `<c r="${ref}"${ri==0?' s="1"':''} t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join('')+'</row>').join('')+'</sheetData></worksheet>'}
+const SH={v:'الزيارات',p:'الخطة',s:'المدارس والأسعار',c:'الإعدادات',m:'ملخص شهري'};
+function buildXlsx(){
+ const vis=[['المعرف','التاريخ','المدرسة','الهدف','ملخص العمل','ملاحظات','تكلفة الانتقال','اسم الصورة','النوع','الوقت'],...S.visits.filter(x=>!OFF(x.date)).slice().sort((a,b)=>a.date<b.date?-1:1).map(x=>[x.id,x.date,x.school,x.goal,x.work,x.notes,(x.kind=='committee'&&!x.cost)?'':x.cost,x.photo?x.photo.name:'',x.kind=='committee'?'لجنة':'مدرسة',x.time||''])];
+ const fl=flat(),pl=[['التاريخ','المدرسة','الوقت'],...Object.keys(fl).sort().map(k=>[k,fl[k],fl[k].startsWith('لجنة:')?(S.ptimes[k]||''):''])];
+ const sc=[['المدرسة','سعر الانتقال','مضافة يدويًا'],...sel().filter(n=>!FIX.includes(n)||true).map(n=>[n,C.rates[n]??'',C.extra.includes(n)?'نعم':''])];
+ const cf=[['الإعداد','القيمة'],['اسم الموجّه',C.name||''],['الإدارة / الجهة',C.org||''],['المديرية',C.dir||''],['الوظيفة',C.job||''],['جهة الانطلاق',C.dep||''],['السعر الافتراضي',C.dr||0],['التذكير',C.remind||'mon'],['أهداف الزيارة',(C.goals||[]).join(' | ')],['ملاحظة','الجمعة والسبت غير موجودين، والاثنين ثابت (ديوان عام الإدارة) ولا يُكتب في الخطة. عدّل الأوراق الأربعة الأولى ثم استوردها في التطبيق. ورقة الملخص الشهري للعرض فقط.']];
+ const months={};S.visits.forEach(x=>{const m=x.date.slice(0,7);(months[m]=months[m]||{n:0,t:0});months[m].n++;months[m].t+=x.cost});
+ const mk=Object.keys(months).sort();const ms=[['الشهر','عدد الزيارات','إجمالي الانتقالات'],...mk.map(m=>[m,months[m].n,months[m].t])];
+ if(mk.length)ms.push(['الجملة',{f:`SUM(B2:B${mk.length+1})`,v:mk.reduce((a,m)=>a+months[m].n,0)},{f:`SUM(C2:C${mk.length+1})`,v:mk.reduce((a,m)=>a+months[m].t,0)}]);
+ const sheets=[[SH.v,vis,[8,12,34,20,40,30,14,22,10,10]],[SH.p,pl,[14,34,10]],[SH.s,sc,[36,14,14]],[SH.c,cf,[22,60]],[SH.m,ms,[14,16,20]]];
+ const files=[['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+ ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>`<sheet name="${xe(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+ ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId99" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><name val="Arial"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>'],
+ ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s[1],s[2])])];
+ return zipStore(files)}
+function b64(blob){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(blob)})}
+function ymd(v){if(v===''||v==null)return '';if(typeof v==='number'||/^\d{5}(\.\d+)?$/.test(String(v))){const d=new Date(Math.round((+v-25569)*86400000));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate())}
+ const m=String(v).trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);if(m)return m[1]+'-'+pad(+m[2])+'-'+pad(+m[3]);const k=String(v).trim().match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);if(k)return k[3]+'-'+pad(+k[2])+'-'+pad(+k[1]);return String(v).trim()}
+async function readXlsx(buf){const z=await unzip(buf),P=new DOMParser(),doc=n=>P.parseFromString(z[n],'application/xml');
+ if(!z['xl/workbook.xml'])throw 'bad';
+ const wb=doc('xl/workbook.xml'),rels=doc('xl/_rels/workbook.xml.rels'),rm={};[...rels.getElementsByTagName('Relationship')].forEach(r=>rm[r.getAttribute('Id')]=r.getAttribute('Target'));
+ let ss=[];if(z['xl/sharedStrings.xml'])ss=[...doc('xl/sharedStrings.xml').getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join(''));
+ const out={};
+ for(const s of wb.getElementsByTagName('sheet')){const rid=s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s.getAttribute('r:id');let tg=rm[rid]||'';tg=tg.replace(/^\//,'');const path=tg.startsWith('xl/')?tg:'xl/'+tg;if(!z[path])continue;
+  const rows=[];for(const r of doc(path).getElementsByTagName('row')){const row=[];for(const c of r.getElementsByTagName('c')){const ref=c.getAttribute('r')||'';let ci=0;for(const ch of ref.replace(/\d+/g,''))ci=ci*26+ch.charCodeAt(0)-64;ci--;const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];let val='';
+    if(t=='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else if(v){val=v.textContent;if(t=='s')val=ss[+val]??'';else if(t!='str'&&t!='b'&&val!==''&&!isNaN(val))val=+val}
+    row[ci]=val}rows.push(row)}
+  out[s.getAttribute('name')]=rows}
+ return out}
+function applyWb(w){const V=w[SH.v],Pn=w[SH.p],Sc=w[SH.s],Cf=w[SH.c];if(!V||!Cf)throw 'نقص أوراق';
+ const n=S2=>String(S2??'').trim();
+ const visits=V.slice(1).filter(r=>r&&(r[1]||r[2])&&!OFF(ymd(r[1]))).map((r,i)=>({id:+r[0]||Date.now()+i,date:ymd(r[1]),school:n(r[2]),goal:n(r[3]),work:String(r[4]??''),notes:String(r[5]??''),cost:+r[6]||0,photo:n(r[7])?{name:n(r[7])}:null,kind:(n(r[8])=='لجنة'||n(r[2]).startsWith('لجنة:'))?'committee':'school',time:n(r[9])}));
+ const plans={},ptimes={};(Pn||[]).slice(1).forEach(r=>{if(r&&r[0]&&r[1]&&!OFF(ymd(r[0]))&&dow(ymd(r[0]))!=1){const d=ymd(r[0]),wk=fm(mon(new Date(d+'T12:00')));(plans[wk]=plans[wk]||{})[d]=n(r[1]);if(n(r[2]))ptimes[d]=n(r[2]).slice(0,5)}});
+ const mine=[],extra=[],rates={};(Sc||[]).slice(1).forEach(r=>{if(!r||!r[0])return;const nm=n(r[0]);if(FIX.includes(nm)){if(r[1]!==''&&r[1]!=null)rates[nm]=+r[1];return}mine.push(nm);if(n(r[2])=='نعم'||!ALL.some(a=>a[0]==nm))extra.push(nm);if(r[1]!==''&&r[1]!=null)rates[nm]=+r[1]});
+ const kv={};Cf.slice(1).forEach(r=>{if(r&&r[0])kv[n(r[0])]=r[1]});
+ const nc={...C,name:n(kv['اسم الموجّه']),org:n(kv['الإدارة / الجهة']),dep:n(kv['جهة الانطلاق']),dir:n(kv['المديرية']),job:n(kv['الوظيفة']),dr:+kv['السعر الافتراضي']||0,remind:['mon','daily','off'].includes(n(kv['التذكير']))?n(kv['التذكير']):'mon',goals:n(kv['أهداف الزيارة']).split('|').map(x=>x.trim()).filter(Boolean),mine,extra,rates};
+ if(!nc.goals.length)nc.goals=C.goals;
+ S.cfg=nc;S.visits=visits;S.plans=plans;S.ptimes=ptimes;return {v:visits.length,p:Object.keys(flat2(plans)).length,s:mine.length}}
+const flat2=p=>{const o={};for(const w in p)for(const d in p[w])o[d]=1;return o};
+async function xlsave(manual){if(!XL.ready&&!manual)return;const blob=buildXlsx();
+ if(window.Android){const r=Android.saveFixed(await b64(blob));if(r&&r.startsWith('ok')){S.sync=Android.fixedInfo()|0;localStorage.setItem(K,JSON.stringify(S));if(manual)toast('تم حفظ visits.xlsx في التنزيلات/Visits');xst()}else if(manual)toast('تعذر حفظ الملف')}
+ else if(manual){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='visits.xlsx';a.click();toast('تم تنزيل visits.xlsx')}}
+function xauto(){clearTimeout(XL.timer);XL.timer=setTimeout(()=>xlsave(false),1500)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&XL.timer){clearTimeout(XL.timer);xlsave(false)}});
+async function xlimp(){const f=$('xf').files[0];$('xf').value='';if(!f)return;
+ try{const w=await readXlsx(await f.arrayBuffer());const snap=JSON.stringify(S);const n=JSON.parse(snap);
+  if(!confirm('هيتم استبدال بيانات التطبيق بما في ملف الإكسل (زيارات، خطة، مدارس، إعدادات). هنحفظ نسخة احتياطية من الحالي الأول. نكمل؟'))return;
+  if(window.Android)Android.saveBackup(await b64(buildXlsx()));else bk();
+  const r=applyWb(w);XL.ready=true;await xlsave(false);persist(true);toast('تم الاستيراد: '+r.v+' زيارة، '+r.p+' يوم خطة، '+r.s+' مدرسة');setTimeout(()=>location.reload(),900)}
+ catch(e){console.log(e);toast('ملف الإكسل غير صالح أو ناقص')}}
+function xst(){const e=$('xst');if(!e)return;e.textContent=window.Android?(S.sync?'آخر حفظ تلقائي: '+new Date().toLocaleString('ar-EG'):'لسه ماتحفظش'):'في المتصفح: الحفظ يدوي (تنزيل)';}
+async function xboot(){XL.ready=true;if(window.Android){try{const m=Android.fixedInfo()|0;if(m&&m>(S.sync|0)+3&&confirm('ملف visits.xlsx اتعدّل بعد آخر حفظ من التطبيق. تستورده في التطبيق الآن؟')){const b=Android.readFixed();if(b){const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const w=await readXlsx(u.buffer);Android.saveBackup(await b64(buildXlsx()));applyWb(w);S.sync=m;persist(true);location.reload();return}}}catch(e){toast('تعذر قراءة الملف')}}xst()}
+
+if(C.dark===true||(C.dark===null&&matchMedia('(prefers-color-scheme: dark)').matches))document.body.classList.add('dark');
+$('d').value=td();$('mt').value=td().slice(0,7);persist(true);$('who').textContent=C.name||'';fillSel();
+if(!C.mine.length)setTimeout(()=>go('set'),0);
+xboot();
+</script></body></html>
